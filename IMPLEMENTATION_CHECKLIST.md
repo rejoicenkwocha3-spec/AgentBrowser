@@ -8,8 +8,10 @@
 - [x] Industry tiles · "See what agents can do" tabbed API demo · 3-column capabilities
 - [x] "100% of the web" CTA · "Don't use the web. Scale it." · banner + "Built for" stat cards · pricing teaser
 - [x] Orange footer with 4 link columns
-- [x] 20 content pages (Browsers, Web APIs, Runtime, Identity, 6 solutions, Templates, Changelog, Blog, Customers, Trust, Careers, Partners, About, Privacy, Terms) + Pricing, Contact, Docs
-- [ ] Deep audit of non-home reference pages (blocked: the sandbox network did not allow browserbase.com; only the 7 supplied screenshots were available)
+- [x] Information architecture aligned to the live reference (audited from its homepage + pricing HTML): Primitives (Browsers, Agents, Search, Fetch, Runtime, Identity, Models, Observability), 8 use-case pages, 5 industry pages, Enterprise, Templates, Blog, Customers, Changelog, Trust, Careers, Partners, About, Privacy, Terms, Contact, Docs
+- [x] Pricing page: plan cards, Enterprise strip, compare-plans table, credit explainer, FAQ, CTA
+- [x] Agents, Search, Models pages exist but are clearly labelled **Coming soon** (the features are not built)
+- [ ] Not yet done: page-by-page visual diff of the reference's *subpages* (only homepage + pricing were audited; subpages use a shared template rather than bespoke layouts), testimonials/customer logos (intentionally omitted: no real customers to cite), blog post detail pages, template detail pages
 
 ## Application
 - [x] Sign-up, sign-in, sign-out, password recovery, protected routes (middleware), session cookies (Supabase SSR)

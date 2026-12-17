@@ -11,24 +11,37 @@ export type PageDef = { path: string; eyebrow: string; title: string; hl: string
 
 export const NAV = [
   { label: "Platform", items: [
-    { label: "Browsers", href: "/browsers", d: "Cloud browser sessions on demand" },
-    { label: "Web APIs", href: "/web-apis", d: "Fetch, search and extract over REST" },
-    { label: "Runtime", href: "/runtime", d: "Run agent logic next to the browser" },
-    { label: "Identity", href: "/identity", d: "Authenticated sessions that persist" },
+    { label: "Browsers", href: "/browsers", d: "Cloud browsers for your agent to use the web" },
+    { label: "Agents", href: "/agents", d: "Managed browser agents from a prompt · soon" },
+    { label: "Search", href: "/search", d: "Find relevant sites from one query · soon" },
+    { label: "Fetch", href: "/fetch", d: "Retrieve and extract page data as JSON" },
+    { label: "Runtime", href: "/runtime", d: "Sandboxed logic next to the browser" },
+    { label: "Identity", href: "/identity", d: "Scoped keys and authenticated access" },
+    { label: "Models", href: "/models", d: "One key for any model · soon" },
+    { label: "Observability", href: "/observability", d: "Run history, usage and replays" },
   ] },
   { label: "Solutions", items: [
-    { label: "AI & Agents", href: "/solutions/ai", d: "Give models real browsing ability" },
-    { label: "Healthcare", href: "/solutions/healthcare", d: "Portals, payers and prior-auth flows" },
-    { label: "Go-to-market", href: "/solutions/gtm", d: "Enrichment, research and monitoring" },
-    { label: "Tax & Accounting", href: "/solutions/tax", d: "Collect documents from any portal" },
-    { label: "Finance", href: "/solutions/finance", d: "Reconcile data across dashboards" },
-    { label: "E-commerce", href: "/solutions/ecommerce", d: "Price, stock and listing tracking" },
+    { label: "Browser Agents", href: "/use-cases/browser-agents", d: "Power agents across logins, forms and portals" },
+    { label: "Web Data Extraction", href: "/use-cases/web-data-extraction", d: "Get data from sites with no API" },
+    { label: "Records Verification", href: "/use-cases/records-verification", d: "Check KYB, background and title at the source" },
+    { label: "Portal Filings", href: "/use-cases/portal-filings", d: "File, pay and submit at scale" },
+    { label: "Document Retrieval", href: "/use-cases/document-retrieval", d: "Collect receipts and statements from portals" },
+    { label: "Data Migration", href: "/use-cases/data-migration", d: "Import a customer's data from the system they leave" },
+    { label: "Permissioned Data Access", href: "/use-cases/permissioned-data-access", d: "Access accounts your users authorize" },
+    { label: "AI Assistants", href: "/use-cases/ai-assistants", d: "Agents that act on behalf of your users" },
+    { label: "All use cases", href: "/use-cases", d: "Browse every workflow" },
+    { label: "AI & Agent Platforms", href: "/industry/ai", d: "Industry" },
+    { label: "Healthcare", href: "/industry/healthcare", d: "Industry" },
+    { label: "Fintech", href: "/industry/fintech", d: "Industry" },
+    { label: "GTM", href: "/industry/gtm", d: "Industry" },
+    { label: "Legal", href: "/industry/legal", d: "Industry" },
   ] },
   { label: "Resources", items: [
-    { label: "Templates", href: "/templates", d: "Starter workflows you can run today" },
     { label: "Blog", href: "/blog", d: "Engineering notes and guides" },
-    { label: "Changelog", href: "/changelog", d: "What shipped recently" },
     { label: "Customers", href: "/customers", d: "How teams use AgentBrowser" },
+    { label: "Enterprise", href: "/enterprise", d: "Custom limits, invoicing, security review" },
+    { label: "Templates", href: "/templates", d: "Starter workflows you can run today" },
+    { label: "Changelog", href: "/changelog", d: "What shipped recently" },
     { label: "Trust & Security", href: "/trust", d: "How we protect your data" },
   ] },
   { label: "Pricing", href: "/pricing" },
@@ -36,10 +49,10 @@ export const NAV = [
 ] as const;
 
 export const FOOTER = [
-  { h: "Primitives", l: [["Browsers", "/browsers"], ["Web APIs", "/web-apis"], ["Runtime", "/runtime"], ["Identity", "/identity"]] },
-  { h: "Industries", l: [["AI", "/solutions/ai"], ["Healthcare", "/solutions/healthcare"], ["GTM", "/solutions/gtm"], ["Tax", "/solutions/tax"], ["Finance", "/solutions/finance"], ["E-commerce", "/solutions/ecommerce"]] },
+  { h: "Primitives", l: [["Browsers", "/browsers"], ["Agents", "/agents"], ["Search", "/search"], ["Fetch", "/fetch"], ["Runtime", "/runtime"], ["Identity", "/identity"], ["Models", "/models"], ["Observability", "/observability"]] },
+  { h: "Industries", l: [["AI & Agents", "/industry/ai"], ["Healthcare", "/industry/healthcare"], ["Fintech", "/industry/fintech"], ["GTM", "/industry/gtm"], ["Legal", "/industry/legal"], ["Use cases", "/use-cases"]] },
   { h: "Developers", l: [["Docs", "/docs"], ["Templates", "/templates"], ["APIs & SDKs", "/docs#api"], ["Changelog", "/changelog"], ["Blog", "/blog"]] },
-  { h: "Company", l: [["About", "/about"], ["Careers", "/careers"], ["Customers", "/customers"], ["Partner with Us", "/partners"], ["Trust & Security", "/trust"], ["Contact", "/contact"]] },
+  { h: "Company", l: [["About", "/about"], ["Careers", "/careers"], ["Customers", "/customers"], ["Enterprise", "/enterprise"], ["Partner with Us", "/partners"], ["Trust & Security", "/trust"], ["Contact", "/contact"]] },
 ] as const;
 
 const cta = (q: string) => q;
@@ -60,7 +73,7 @@ export const PAGES: PageDef[] = [
         { q: "How many sessions can I run at once?", a: "Free allows 1, Starter 5, Growth 25 and Scale 100 concurrent sessions." },
         { q: "What happens when a session times out?", a: "It is marked completed automatically and stops counting against your concurrency." },
         { q: "Can I connect my own browsers?", a: "Yes. Set BROWSER_FLEET_URL on the server and new sessions will carry a connection URL for your fleet." } ] } ] },
-  { path: "web-apis", eyebrow: "Primitive · Web APIs", title: "Every page, one endpoint.", hl: "bg-cream", sub: "Turn any public URL into clean text, links and metadata, or into structured JSON that matches the question you asked. Two endpoints cover most agent reading tasks.",
+  { path: "fetch", eyebrow: "Primitive · Fetch", title: "Every page, one endpoint.", hl: "bg-cream", sub: "Turn any public URL into clean text, links and metadata, or into structured JSON that matches the question you asked. Two endpoints cover most agent reading tasks.",
     blocks: [
       { type: "features", title: "What you can call", cols: 2, items: [
         { t: "Fetch", d: "Download a page safely and receive its title, description, readable text and outbound links as JSON." },
@@ -93,17 +106,51 @@ export const PAGES: PageDef[] = [
         { q: "Can I see my full API key again?", a: "No. For your safety the full key is displayed only at creation. Create a new key if you lose it." },
         { q: "Does AgentBrowser store third-party site passwords?", a: "Not today. Credential vaulting for target sites is on our roadmap." } ] } ] },
   ...[
-    ["ai", "AI & Agents", "Give your model hands.", "bg-lav", "LLMs can reason about the web but cannot reach most of it. AgentBrowser provides the browsing layer: sessions, reading and structured extraction behind a simple API.", ["Tool-calling agents that need live web data", "Research assistants that read many pages per question", "Evaluation harnesses that replay browsing tasks", "Retrieval pipelines that refresh from source sites"]],
+    ["ai", "AI & Agent Platforms", "Give your model hands.", "bg-lav", "LLMs can reason about the web but cannot reach most of it. AgentBrowser provides the browsing layer: sessions, reading and structured extraction behind a simple API.", ["Tool-calling agents that need live web data", "Research assistants that read many pages per question", "Evaluation harnesses that replay browsing tasks", "Retrieval pipelines that refresh from source sites"]],
     ["healthcare", "Healthcare", "Portals without the busywork.", "bg-pinkl", "Eligibility checks, claim status and document retrieval often live in portals without APIs. Automate the reading while you keep humans on the decisions.", ["Eligibility and benefits lookups", "Claim and authorization status checks", "Provider directory refreshes", "Collecting records from payer portals"]],
+    ["fintech", "Fintech", "Reconcile what has no feed.", "bg-sky", "Pull balances, rates, statements and filings from dashboards that offer no export, into formats your models and ledgers can use.", ["Statement and balance collection", "Rate and index tracking", "Vendor portal reconciliation inputs", "Regulatory filing monitoring"]],
     ["gtm", "Go-to-market", "Know the market before they reply.", "bg-cream", "Enrich accounts, monitor competitors and research prospects at a pace no team could match manually.", ["Account and contact enrichment", "Competitor pricing and page monitoring", "Job-post and hiring signal tracking", "Lead research with structured outputs"]],
-    ["tax", "Tax & Accounting", "Collect every document, on time.", "bg-sky", "Gather statements, forms and notices from the portals your clients use, then hand clean data to your review process.", ["Statement and form collection", "Notice and deadline monitoring", "Client portal data export", "Reconciliation input preparation"]],
-    ["finance", "Finance", "Reconcile what has no feed.", "bg-lav", "Pull balances, rates and reports from dashboards that offer no export, into formats your models can use.", ["Rate and index tracking", "Vendor portal statement pulls", "Dashboard-to-spreadsheet reporting", "Regulatory filing monitoring"]],
-    ["ecommerce", "E-commerce", "Watch every shelf.", "bg-pinkl", "Track prices, stock and listing changes across marketplaces and competitor stores, and act on them quickly.", ["Competitor price tracking", "Stock and availability checks", "Listing quality audits", "Catalogue enrichment"]],
-  ].map(([slug, name, title, hl, sub, uses]) => ({ path: `solutions/${slug}`, eyebrow: `Solutions · ${name}`, title: title as string, hl: hl as string, sub: sub as string, blocks: [
+    ["legal", "Legal", "Check the record, not the rumor.", "bg-lav", "Search court, registry and filing sites and capture what they say, with every run logged for your audit trail.", ["Entity and registry lookups", "Docket and filing monitoring", "Document collection from public portals", "Evidence capture with run history"]],
+  ].map(([slug, name, title, hl, sub, uses]) => ({ path: `industry/${slug}`, eyebrow: `Industries · ${name}`, title: title as string, hl: hl as string, sub: sub as string, blocks: [
     { type: "features", title: `${name} use cases`, cols: 2, items: (uses as string[]).map((u) => ({ t: u, d: "Automate it with sessions, fetch and extraction, with every run logged to your dashboard." })) },
     { type: "steps", title: "How teams get started", items: [{ t: "Create a key", d: "Sign up and generate an API key in under a minute." }, { t: "Prototype in the dashboard", d: "Try the Fetch and Extract tools on a real page." }, { t: "Wire up your agent", d: "Call the REST API from your code or agent framework." }, { t: "Scale up", d: "Upgrade when you need more credits and concurrency." }] },
     { type: "stats", title: "What you get", items: [{ v: "REST", l: "Simple integration", bg: "bg-pinkc" }, { v: "JSON", l: "Structured output", bg: "bg-mist" }, { v: "Logs", l: "Every run recorded", bg: "bg-cream" }, { v: "RLS", l: "Per-user data isolation", bg: "bg-sky" }] },
   ] as Block[] })),
+  ...[
+    ["browser-agents", "Browser Agents", "Power agents across logins, forms and portals.", "bg-lav", "Drive multi-step workflows on sites that only speak browser.", "Launch a session per task, read pages with Fetch, and hand structured results to your agent."],
+    ["web-data-extraction", "Web Data Extraction", "Get data from sites with no API.", "bg-cream", "Turn any public page into JSON that matches your schema.", "Describe the fields you need and let Extract return validated JSON, with nulls for anything missing."],
+    ["records-verification", "Records Verification", "Check KYB, background and title at the source.", "bg-pinkl", "Verify against official registries instead of stale aggregators.", "Fetch the registry page, extract the fields, and keep the run history as your evidence."],
+    ["portal-filings", "Portal Filings", "File registrations, pay invoices and submit at scale.", "bg-sky", "Run repetitive portal submissions in parallel sessions.", "Use concurrency-limited sessions and the usage ledger to keep batches predictable."],
+    ["document-retrieval", "Document Retrieval", "Collect receipts, statements and reports.", "bg-cream", "Gather documents from vendor portals on a schedule you control.", "Fetch listing pages, extract document links and pass them to your downloader."],
+    ["data-migration", "Data Migration", "Import a customer's data from the system they're leaving.", "bg-lav", "Reduce onboarding friction for new customers.", "Extract records from the legacy UI into your schema and load them with your own code."],
+    ["permissioned-data-access", "Permissioned Data Access", "Access accounts your users authorize.", "bg-pinkl", "Read user-authorized data with explicit consent and clear scopes.", "Scoped, revocable API keys and per-user data isolation keep access under control."],
+    ["ai-assistants", "AI Assistants", "Build agents that act on behalf of your users.", "bg-sky", "Give assistants real browsing ability, not just chat.", "Expose Fetch, Extract and Sessions as tools in your assistant framework."],
+  ].map(([slug, name, title, hl, sub, how]) => ({ path: `use-cases/${slug}`, eyebrow: `Use case · ${name}`, title, hl, sub, blocks: [
+    { type: "steps", title: "How it works", items: [{ t: "Create a key", d: "Generate an API key in your dashboard." }, { t: "Fetch or launch", d: how }, { t: "Extract", d: "Describe the data you want and receive JSON." }, { t: "Audit", d: "Review runs and credits in your dashboard." }] },
+    { type: "code", title: "Try it", body: "The same two calls power most workflows in this category.", code: `curl -X POST https://YOUR_DOMAIN/api/v1/extract \\\n  -H "Authorization: Bearer $AGENTBROWSER_API_KEY" -H "Content-Type: application/json" \\\n  -d '{"url":"https://example.com","prompt":"${name}: return the key fields as JSON"}'` },
+  ] as Block[] })),
+  { path: "use-cases", eyebrow: "Solutions · Use cases", title: "One platform, every workflow.", hl: "bg-cream", sub: "If a person can do it in a browser, an agent can be taught to. These are the workflows teams build first.",
+    blocks: [{ type: "list", title: "All use cases", rows: [
+      { t: "Browser Agents", d: "Power agents across logins, forms and portals.", tag: "SESSIONS" }, { t: "Web Data Extraction", d: "Get data from sites with no API.", tag: "EXTRACT" },
+      { t: "Records Verification", d: "Check KYB, background and title at the source.", tag: "FETCH" }, { t: "Portal Filings", d: "File registrations, pay invoices and submit at scale.", tag: "SESSIONS" },
+      { t: "Document Retrieval", d: "Collect receipts, statements and reports.", tag: "FETCH" }, { t: "Data Migration", d: "Import a customer's data from the system they're leaving.", tag: "EXTRACT" },
+      { t: "Permissioned Data Access", d: "Access accounts your users authorize.", tag: "KEYS" }, { t: "AI Assistants", d: "Build agents that act on behalf of your users.", tag: "API" } ] }] },
+  ...[
+    ["agents", "Agents", "Browser agents from a prompt.", "bg-pinkl", "Managed agents that run a task from a plain-language prompt are on our roadmap. Today, bring your own agent framework and call our API."],
+    ["search", "Search", "Find the right page from one query.", "bg-sky", "A web search endpoint built for agents is on our roadmap. Today, pair your own search provider with Fetch and Extract."],
+    ["models", "Models", "One key, any model.", "bg-lav", "A unified model gateway is on our roadmap. Today, AI extraction uses a single configured Gemini model."],
+  ].map(([slug, name, title, hl, sub]) => ({ path: slug, eyebrow: `Primitive · ${name} · Coming soon`, title, hl, sub, blocks: [
+    { type: "features", title: "What to expect", cols: 3, items: [{ t: "Same API style", d: "Bearer keys, JSON in, JSON out, credit metering." }, { t: "Dashboard-first", d: "Try it in the dashboard before you automate it." }, { t: "Transparent status", d: "Follow progress in the changelog." }] },
+    { type: "list", title: "Available today instead", rows: [{ t: "Fetch", d: "Read any public page as JSON.", tag: "LIVE" }, { t: "Extract", d: "Structured data with AI.", tag: "LIVE" }, { t: "Sessions", d: "Isolated session lifecycle and limits.", tag: "LIVE" }] },
+  ] as Block[] })),
+  { path: "observability", eyebrow: "Primitive · Observability", title: "See what your agents did.", hl: "bg-cream", sub: "Every session, fetch and extraction is recorded with status, source and cost, so debugging starts from facts.",
+    blocks: [{ type: "features", title: "What you can inspect", cols: 3, items: [
+      { t: "Session history", d: "Lifecycle, region, timeout and source for every session." }, { t: "Extraction runs", d: "Prompt, page title, result and error, saved per run." }, { t: "Credit ledger", d: "Per-event usage with daily and monthly rollups." },
+      { t: "Key activity", d: "Last-used timestamps for every API key." }, { t: "Notifications", d: "Plan and account events in one inbox." }, { t: "Replays & logs", d: "Video replays and network logs are on the roadmap." } ] }] },
+  { path: "enterprise", eyebrow: "Resources · Enterprise", title: "Operate at scale with full control.", hl: "bg-lav", sub: "Higher concurrency, custom limits, invoicing and a security review for teams running production fleets.",
+    blocks: [{ type: "features", title: "What enterprise includes", cols: 3, items: [
+      { t: "Custom concurrency", d: "Limits sized to your workload instead of plan defaults." }, { t: "Volume pricing", d: "Usage-based credits with committed discounts." }, { t: "Security review", d: "Walk through our controls and your requirements." },
+      { t: "Invoicing", d: "Annual contracts and purchase orders." }, { t: "Dedicated support", d: "A named contact for launches and incidents." }, { t: "Your own fleet", d: "Connect sessions to a browser fleet you operate." } ] }] },
   { path: "templates", eyebrow: "Resources · Templates", title: "Start from a working flow.", hl: "bg-cream", sub: "Copy a recipe, replace the URL and run it. Each template uses the public API exactly as documented.",
     blocks: [{ type: "list", title: "Starter templates", rows: [
       { t: "Page summariser", d: "Fetch any article and return a clean title, text and links.", tag: "FETCH" },

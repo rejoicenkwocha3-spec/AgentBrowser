@@ -10,16 +10,16 @@ import { CtaBand } from "@/components/site/Blocks";
 import { PLANS } from "@/lib/plans";
 
 const CARDS = [
-  { i: "sleep", t: "Build agents that never sleep", d: "Send your agent to search, organize, and act on data while you do literally anything else.", h: "/solutions/ai" },
-  { i: "login", t: "Access the 85% APIs can’t reach", d: "Your agent reads and navigates pages across the web, including the ones with no API at all.", h: "/web-apis" },
+  { i: "sleep", t: "Build agents that never sleep", d: "Send your agent to search, organize, and act on data while you do literally anything else.", h: "/use-cases/browser-agents" },
+  { i: "login", t: "Access the 85% APIs can’t reach", d: "Your agent reads and navigates pages across the web, including the ones with no API at all.", h: "/use-cases/permissioned-data-access" },
   { i: "cart", t: "Catch broken flows before your users do", d: "Run agents that click through your product continuously and flag the moment something breaks.", h: "/browsers" },
-  { i: "tabs", t: "Research at a scale no human could", d: "Spin up concurrent browser sessions and read hundreds of pages in the time it takes to make coffee.", h: "/solutions/gtm" },
+  { i: "tabs", t: "Research at a scale no human could", d: "Spin up concurrent browser sessions and read hundreds of pages in the time it takes to make coffee.", h: "/use-cases/web-data-extraction" },
   { i: "robot", t: "Unblock agents that get stuck", d: "When a workflow hits a form, a prompt or a login, keep a session alive so work can continue.", h: "/identity" },
-  { i: "form", t: "Let agents fill in the blanks", d: "Applications, vendor portals and government forms completed with structured data you control.", h: "/solutions/tax" },
-  { i: "watch", t: "Watch the whole web at once", d: "Track prices, job listings and product changes across thousands of pages automatically.", h: "/solutions/ecommerce" },
-  { i: "data", t: "Move data at agent speed", d: "Collect files, pull records and process results across many sites at the same time.", h: "/solutions/finance" },
+  { i: "form", t: "Let agents fill in the blanks", d: "Applications, vendor portals and government forms completed with structured data you control.", h: "/use-cases/portal-filings" },
+  { i: "watch", t: "Watch the whole web at once", d: "Track prices, job listings and product changes across thousands of pages automatically.", h: "/use-cases/records-verification" },
+  { i: "data", t: "Move data at agent speed", d: "Collect files, pull records and process results across many sites at the same time.", h: "/use-cases/data-migration" },
 ];
-const TILES = [["AI & Agents", "/solutions/ai"], ["Healthcare", "/solutions/healthcare"], ["Go-to-market", "/solutions/gtm"], ["Tax & Accounting", "/solutions/tax"], ["Finance", "/solutions/finance"], ["E-commerce", "/solutions/ecommerce"]];
+const TILES = [["AI & Agents", "/industry/ai"], ["Healthcare", "/industry/healthcare"], ["Fintech", "/industry/fintech"], ["Go-to-market", "/industry/gtm"], ["Legal", "/industry/legal"], ["All use cases", "/use-cases"]];
 
 export default function Home() {
   return (<>
